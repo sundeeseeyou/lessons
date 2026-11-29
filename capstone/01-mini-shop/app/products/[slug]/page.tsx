@@ -1,8 +1,23 @@
 import { PRODUCTS } from "@/data/products";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
 
 function getPRODUCTS(slug: string) {
   return PRODUCTS.find((x) => x.slug === slug);
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+
+  //find posts from data/post
+  const product = getPRODUCTS(slug);
+  if (!product) notFound();
+
+  return { title: `${product.name} | Mini Shop` };
 }
 
 export async function generateStaticParams() {

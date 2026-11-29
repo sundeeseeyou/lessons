@@ -123,14 +123,14 @@ Your old `app/[slug]/` folder: delete it. Part C builds the page again in
 - [x] C3. Use the slug to find the product in `PRODUCTS`, and show its **name** instead of the slug.
   - Done when: `/products/latte` shows "Latte".
 
-- [ ] C4. Also show the emoji, the price (Rupiah, like B2), and the description.
+- [x] C4. Also show the emoji, the price (Rupiah, like B2), and the description.
   - Done when: `/products/latte` shows all four.
 
 - [x] C5. Make each card on the home page a link to its product page.
   - Like lesson 02.
   - Done when: clicking a card opens that product's page.
 
-- [ ] C6. Make your own 404 page for the whole site: a message and a link back to the shop.
+- [x] C6. Make your own 404 page for the whole site: a message and a link back to the shop.
   - Like lesson 09 step 1.
   - Done when: opening `/abc` shows your 404, not the Next.js default.
 
@@ -138,7 +138,7 @@ Your old `app/[slug]/` folder: delete it. Part C builds the page again in
   - Like lesson 09 step 2.
   - Done when: `/products/nope` shows your 404.
 
-- [ ] C8. Give each product page its own browser tab title: "product name | Mini Shop".
+- [x] C8. Give each product page its own browser tab title: "product name | Mini Shop".
   - Like lesson 14.
   - Done when: the tab on `/products/latte` says "Latte | Mini Shop".
 

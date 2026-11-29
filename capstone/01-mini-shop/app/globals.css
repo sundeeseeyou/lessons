@@ -4,7 +4,7 @@
     --background: #f8f8f9;
     --foreground: #030303;
     --base: #ffffff;
-    --line: #fdfdfd;
+    --line: #e5e7e7;
 }
 
 @theme inline {
@@ -18,10 +18,10 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #030303;
+        --background: #191919;
         --foreground: #ffffff;
-        --base: #010101;
-        --line: #050505;
+        --base: #222222;
+        --line: #2e2e2e;
     }
 }
 

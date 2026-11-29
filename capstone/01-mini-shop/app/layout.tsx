@@ -14,8 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mini Shop",
-  description: "Nicest Place for Shopping",
+  title: {
+    default: "Mini Shop", // judul untuk /01-layouts-and-pages sendiri
+    template: " %s | Mini Shop", // pola untuk halaman anak: [slug], about
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
