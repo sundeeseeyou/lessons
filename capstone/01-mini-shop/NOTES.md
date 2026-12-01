@@ -6,16 +6,7 @@
 
 ## Blockers:
 
-<!-- What was hard in this capstone. -->
-
 ## Forgotten list:
-
-<!--
-Add one line every time you open an old lesson because you got stuck:
-- lesson number: what you forgot (capstone step)
-Example:
-- 01: generateStaticParams (step C2)
--->
 
 ## Quiz Answers:
 

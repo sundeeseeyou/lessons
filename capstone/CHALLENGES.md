@@ -230,7 +230,7 @@ page.tsx (server)           reads q from the URL → gives it to the list
 ProductList                 shows only the products that match q
 ```
 
-- [ ] D1. Make a `SearchBox` component with an input, and show it above the cards. The input keeps what you type.
+- [x] D1. Make a `SearchBox` component with an input, and show it above the cards. The input keeps what you type.
   - Like lesson 06 (controlled input).
   - Done when: you can type in the box.
 

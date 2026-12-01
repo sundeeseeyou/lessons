@@ -1,4 +1,5 @@
 import CardPrice from "@/components/Cards";
+import SearchBox from "@/components/SearchBox";
 import { Suspense } from "react";
 
 export default function Homepage() {
@@ -7,6 +8,7 @@ export default function Homepage() {
       <div className="flex flex-col max-w-360">
         <h1 className="text-4xl font-bold">Welcome to Mini Shop</h1>
       </div>
+      <SearchBox />
       <Suspense fallback={<p>Loading...</p>}>
         <CardPrice />
       </Suspense>
