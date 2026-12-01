@@ -234,7 +234,7 @@ ProductList                 shows only the products that match q
   - Like lesson 06 (controlled input).
   - Done when: you can type in the box.
 
-- [ ] D2. When you type, change the URL to `/?q=what-you-typed`. Use the kind of navigation that doesn't add a Back-button step for every letter.
+- [x] D2. When you type, change the URL to `/?q=what-you-typed`. Use the kind of navigation that doesn't add a Back-button step for every letter.
   - Like lesson 08 steps 1 and 4.
   - Done when: typing "kopi" shows `?q=kopi` in the address bar.
 

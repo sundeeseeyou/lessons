@@ -8,6 +8,9 @@
 
 ## Forgotten list:
 
+- Challenge D1, i must check Lesson 4 to see an input with onChange function.
+- Challenge D2, I check the use of hook usePathname and useRouter to alter the url on address bar
+
 ## Quiz Answers:
 
 <!-- Answer in step H1, after Parts D to G are done. -->
