@@ -242,6 +242,56 @@ ProductList                 shows only the products that match q
   - Like lesson 08 step 3b.
   - Done when: typing "kopi" shows "Searching: kopi".
 
+#### Worked example: search a list of cities
+
+D4 needs three methods that lessons 00–15 didn't teach. Lesson 08 only
+**sorted** (`.sort`); D4 **filters**.
+
+```ts
+"Bandung".toLowerCase();           // "bandung"   every letter becomes lower case
+"bandung".includes("dun");         // true        does this text contain "dun"?
+"bandung".includes("xyz");         // false
+[1, 2, 3, 4].filter((n) => n > 2); // [3, 4]      keeps the items that give true
+```
+
+Same idea as D4, different scenario. To try it: paste it into any `.ts` file
+and run it, or into the browser console.
+
+```ts
+const CITIES = ["Bandung", "Jakarta", "Bogor", "Bekasi"];
+
+const search = "BA";                    // what the user typed
+const keyword = search.toLowerCase();   // "ba"
+
+const result = CITIES.filter((city) =>
+  city.toLowerCase().includes(keyword)  // "bandung".includes("ba") → true
+);
+
+console.log(result); // ["Bandung"]
+```
+
+How it runs:
+
+1. `.filter` checks the cities one by one.
+2. Each name becomes lower case, then it checks if it contains `"ba"`.
+3. `true` keeps the city, `false` drops it.
+
+Both sides become lower case, so `"BA"`, `"ba"` and `"Ba"` all match the same
+cities. An empty search keeps everything: `"anything".includes("")` is `true`.
+
+Try changing `search` to `"b"`, `"JAK"` and `""` and predict the result before
+you run it.
+
+**From the example to D4:**
+
+| Example                   | D4                                                 |
+| ------------------------- | -------------------------------------------------- |
+| `CITIES` (strings)        | `PRODUCTS` (objects)                               |
+| `city`                    | `p` (one product)                                  |
+| `city.toLowerCase()`      | `p.name.toLowerCase()` (check the product's name)  |
+| `search = "BA"`           | `q` from the URL (may be missing: `(q ?? "")`)     |
+| `result`                  | `found`, then `.map` over `found`                  |
+
 - [ ] D4. Show only the products whose name contains the search text. Upper or lower case doesn't matter. An empty search shows all products.
   - Done when: "kopi" and "KOPI" show the same cards.
 
@@ -471,11 +521,11 @@ The header and the page never talk to each other. Both talk to the provider.
 **E1**
 - Types for a cart line (a product plus a quantity):
   ```tsx
-  import { PRODUCTS } from "@/data/products";
+  import { PRODUCTS, type Product } from "@/data/products";
 
-  type Product = (typeof PRODUCTS)[number]; // "one item of PRODUCTS"
-  export type CartItem = Product & { qty: number };
+  export type CartItem = Product & { qty: number }; // same as lesson 12
   ```
+- `Product` is already exported at the bottom of `data/products.ts`.
 - The context, like lesson 11's `ThemeContext`:
   ```tsx
   "use client";

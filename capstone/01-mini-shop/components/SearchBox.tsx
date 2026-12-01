@@ -9,7 +9,7 @@ export default function SearchBox() {
 
   return (
     <div className="flex flex-row justify-between items-center gap-4 px-8 py-6 bg-base rounded-xl border border-line">
-      <p className="font-bold">Search Term: {input}</p>
+      <p className="font-bold">Search: </p>
       <input
         onChange={(e) => {
           setInput(e.target.value);
@@ -20,7 +20,7 @@ export default function SearchBox() {
         id="name-input"
         value={input}
         placeholder="Silakan cari"
-        className="text-foreground border border-line py-2 px-3 rounded-md focus:ring-1 focus:ring-blue-600"
+        className="text-foreground border border-line py-2 px-3 rounded-md focus:ring-1"
       />
     </div>
   );
