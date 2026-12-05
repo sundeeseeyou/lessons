@@ -8,8 +8,7 @@ export default function SearchBox() {
   const router = useRouter();
 
   return (
-    <div className="flex flex-row justify-between items-center gap-4 px-8 py-6 bg-base rounded-xl border border-line">
-      <p className="font-bold">Search: </p>
+    <div>
       <input
         onChange={(e) => {
           setInput(e.target.value);

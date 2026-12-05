@@ -238,7 +238,7 @@ ProductList                 shows only the products that match q
   - Like lesson 08 steps 1 and 4.
   - Done when: typing "kopi" shows `?q=kopi` in the address bar.
 
-- [ ] D3. Give the search text to the card list, and show it above the cards as "Searching: kopi". Nothing is filtered yet.
+- [x] D3. Give the search text to the card list, and show it above the cards as "Searching: kopi". Nothing is filtered yet.
   - Like lesson 08 step 3b.
   - Done when: typing "kopi" shows "Searching: kopi".
 
@@ -292,7 +292,7 @@ you run it.
 | `search = "BA"`           | `q` from the URL (may be missing: `(q ?? "")`)     |
 | `result`                  | `found`, then `.map` over `found`                  |
 
-- [ ] D4. Show only the products whose name contains the search text. Upper or lower case doesn't matter. An empty search shows all products.
+- [] D4. Show only the products whose name contains the search text. Upper or lower case doesn't matter. An empty search shows all products.
   - Done when: "kopi" and "KOPI" show the same cards.
 
 - [ ] D5. When nothing matches, show "Produk tidak ditemukan" instead of the cards.

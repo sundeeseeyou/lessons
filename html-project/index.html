@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andromeda — Intuitive Design Prototyping</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Andromeda Home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4.5 14.5C4.5 19.7467 8.7533 24 14 24C19.2467 24 23.5 19.7467 23.5 14.5C23.5 12.1 22.6 9.9 21.1 8.2L17.9 11.4C18.6 12.2 19 13.3 19 14.5C19 17.2614 16.7614 19.5 14 19.5C11.2386 19.5 9 17.2614 9 14.5C9 13.3 9.4 12.2 10.1 11.4L6.9 8.2C5.4 9.9 4.5 12.1 4.5 14.5Z" fill="var(--accent)" />
+          <circle cx="14" cy="11.5" r="2.8" fill="var(--accent)" />
+        </svg>
+        <span class="brand-name">Andromeda</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#top" aria-current="page">Home</a></li>
+          <li><a href="#features">About</a></li>
+          <li><a href="#video-showcase">How It Works</a></li>
+          <li><a href="#insights">Blog</a></li>
+          <li><a href="#analytics">Projects</a></li>
+          <li><a href="#footer">Contact</a></li>
+          <li class="mobile-cta-item">
+            <a class="btn btn-primary" href="#testimonials">Sign Up Now</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary header-cta" href="#testimonials">Sign Up Now</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-stage">
+          <!-- Decorative orbit rings and floating dots -->
+          <div class="decor-layer" aria-hidden="true">
+            <span class="orbit orbit-1"></span>
+            <span class="orbit orbit-2"></span>
+            <span class="dot dot-lg dot-accent" style="inset-block-start: 14%; inset-inline-start: 7%;"></span>
+            <span class="dot dot-sm dot-accent" style="inset-block-start: 28%; inset-inline-start: 18%;"></span>
+            <span class="dot dot-md dot-soft" style="inset-block-start: 18%; inset-inline-end: 9%;"></span>
+            <span class="dot dot-md dot-accent" style="inset-block-end: 26%; inset-inline-end: 8%;"></span>
+            <span class="dot dot-sm dot-soft" style="inset-block-end: 24%; inset-inline-start: 9%;"></span>
+          </div>
+
+          <div class="hero-copy">
+            <h1>Andromeda is the most intuitive way to prototype Designs</h1>
+            <a class="btn btn-primary btn-lg" href="#features">Try It For Free</a>
+          </div>
+
+          <!-- Dashboard Mockup -->
+          <div class="dashboard-wrap">
+            <div class="dashboard-card" aria-label="Andromeda prototype dashboard preview">
+              <div class="dash-topbar">
+                <div class="dash-user">
+                  <span class="dash-avatar" aria-hidden="true">AR</span>
+                  <div>
+                    <p class="dash-label">Monthly Overview</p>
+                    <p class="dash-value">$42,890.00</p>
+                  </div>
+                </div>
+                <div class="dash-pills">
+                  <span class="pill is-active">Weekly</span>
+                  <span class="pill">Monthly</span>
+                  <span class="pill">Yearly</span>
+                </div>
+              </div>
+
+              <div class="dash-grid">
+                <div class="dash-chart-box">
+                  <div class="dash-box-head">
+                    <span>Conversion Flow</span>
+                    <span class="badge-up">+18.4%</span>
+                  </div>
+                  <svg class="area-chart" viewBox="0 0 420 120" fill="none" role="img" aria-label="Area chart showing upward prototype conversion">
+                    <defs>
+                      <linearGradient id="peachFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ff632d" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#ff632d" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 95 C45 92, 65 48, 105 58 C145 68, 165 30, 210 38 C255 46, 280 78, 325 44 C355 22, 385 30, 420 18 L420 120 L0 120 Z" fill="url(#peachFill)" />
+                    <path d="M0 95 C45 92, 65 48, 105 58 C145 68, 165 30, 210 38 C255 46, 280 78, 325 44 C355 22, 385 30, 420 18" stroke="#ff632d" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="210" cy="38" r="5" fill="#ffffff" stroke="#ff632d" stroke-width="3" />
+                  </svg>
+                </div>
+
+                <div class="dash-donut-box">
+                  <div class="dash-box-head">
+                    <span>Goal</span>
+                    <span>78%</span>
+                  </div>
+                  <div class="mini-ring" aria-hidden="true">
+                    <span>78%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-table">
+                <div class="dash-row dash-row-head">
+                  <span>Project</span>
+                  <span>Owner</span>
+                  <span>Status</span>
+                  <span>Progress</span>
+                </div>
+                <div class="dash-row">
+                  <span>Mobile Checkout v2</span>
+                  <span>Sarah Jenkins</span>
+                  <span><i class="status-dot is-green"></i> Active</span>
+                  <span>92%</span>
+                </div>
+                <div class="dash-row">
+                  <span>Design System Kit</span>
+                  <span>Marcus Reed</span>
+                  <span><i class="status-dot is-orange"></i> Review</span>
+                  <span>74%</span>
+                </div>
+                <div class="dash-row">
+                  <span>Onboarding Flow</span>
+                  <span>Elena Vance</span>
+                  <span><i class="status-dot is-green"></i> Shipped</span>
+                  <span>100%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Profile Badges around Dashboard -->
+            <div class="float-card float-tl">
+              <span class="mini-portrait p-1" aria-hidden="true">SJ</span>
+              <div>
+                <strong>Sarah Jenkins</strong>
+                <span>Lead Designer</span>
+              </div>
+            </div>
+
+            <div class="float-card float-tr">
+              <span class="mini-portrait p-2" aria-hidden="true">MR</span>
+              <div>
+                <strong>Marcus Reed</strong>
+                <span>Product Head</span>
+              </div>
+            </div>
+
+            <div class="float-card float-bl">
+              <span class="mini-portrait p-3" aria-hidden="true">EV</span>
+              <div>
+                <strong>Elena Vance</strong>
+                <span>UX Researcher</span>
+              </div>
+            </div>
+
+            <div class="float-card float-br">
+              <span class="mini-portrait p-4" aria-hidden="true">DK</span>
+              <div>
+                <strong>Daniel Kim</strong>
+                <span>UI Architect</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Logos Strip -->
+    <section class="brands" aria-label="Trusted companies">
+      <div class="container">
+        <ul class="brand-list">
+          <li class="brand-item">
+            <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 3c1.5 3.2 4.5 4.8 4.5 9.2 0 4.2-3.1 7.8-7.5 7.8S3 16.4 3 12.2c0-2.6 1.2-5 3.1-6.5-.2 1.8.4 3.4 1.6 4.4-.5-2.6.9-5.5 5.8-7.1z" />
+            </svg>
+            <span>tinder</span>
+          </li>
+          <li class="brand-item">
+            <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3c-2.8 5.2-6 9.8-6 13.2A6 6 0 0 0 12 21a6 6 0 0 0 6-4.8C18 12.8 14.8 8.2 12 3z" />
+            </svg>
+            <span>airbnb</span>
+          </li>
+          <li class="brand-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="2" y="2" width="9" height="9" />
+              <rect x="13" y="2" width="9" height="9" />
+              <rect x="2" y="13" width="9" height="9" />
+              <rect x="13" y="13" width="9" height="9" />
+            </svg>
+            <span>Microsoft</span>
+          </li>
+          <li class="brand-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="18" cy="6" r="2" />
+              <path d="M14.8 9.2L16.6 7.4" />
+            </svg>
+            <span>HubSpot</span>
+          </li>
+          <li class="brand-item brand-serif">
+            <span>tumblr.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Elements To Get You Started -->
+    <section id="features" class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">How It Works</p>
+          <h2>Elements To<br />Get You Started</h2>
+          <p class="section-desc">
+            Build interactive prototypes faster with reusable components, smart sync, and effortless team handoff.
+          </p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
+                <circle cx="12" cy="12" r="3.5" />
+              </svg>
+            </div>
+            <h3>Magnetic Turning</h3>
+            <p>Snap layers, frames, and spacing guides cleanly so every prototype aligns down to the pixel.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6l7-3z" />
+                <path d="M9.5 12.2l1.8 1.8 3.7-3.8" />
+              </svg>
+            </div>
+            <h3>Secured &amp; up-to-date</h3>
+            <p>Automatic version history and encrypted cloud sync keep every team revision safe and accessible.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.9 5.03" />
+                <path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.22-1.22" />
+              </svg>
+            </div>
+            <h3>Instant Link Sharing</h3>
+            <p>Share clickable flows with stakeholders in one click — no installations or exports required.</p>
+          </article>
+        </div>
+
+        <div class="pager-dots" aria-hidden="true">
+          <span class="pager-dot is-active"></span>
+          <span class="pager-dot"></span>
+          <span class="pager-dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built Exclusively For You -->
+    <section id="video-showcase" class="section">
+      <div class="container">
+        <div class="peach-panel">
+          <div class="decor-layer" aria-hidden="true">
+            <span class="orbit orbit-3"></span>
+            <span class="dot dot-lg dot-accent" style="inset-block-end: 18%; inset-inline-end: 6%;"></span>
+            <span class="dot dot-md dot-soft" style="inset-block-start: 18%; inset-inline-end: 10%;"></span>
+            <span class="dot dot-md dot-soft" style="inset-block-end: 16%; inset-inline-start: 7%;"></span>
+          </div>
+
+          <header class="section-head">
+            <p class="eyebrow">Who Are We</p>
+            <h2>Built Exclusively For You</h2>
+            <p class="section-desc">
+              See how product teams go from rough wireframes to tested interactive flows in minutes.
+            </p>
+          </header>
+
+          <div class="video-frame">
+            <svg class="video-art" viewBox="0 0 720 405" fill="none" role="img" aria-label="Two designers collaborating in front of studio monitors">
+              <defs>
+                <linearGradient id="roomBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#362822" />
+                  <stop offset="55%" stop-color="#5d4235" />
+                  <stop offset="100%" stop-color="#221916" />
+                </linearGradient>
+                <linearGradient id="screenGlow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe7d6" />
+                  <stop offset="100%" stop-color="#ffb899" />
+                </linearGradient>
+              </defs>
+              <rect width="720" height="405" fill="url(#roomBg)" />
+              <ellipse cx="360" cy="140" rx="280" ry="160" fill="#ff7a45" opacity="0.16" />
+              <!-- Dual Monitors -->
+              <rect x="75" y="135" width="165" height="115" rx="8" fill="#171923" stroke="#3c2f29" stroke-width="4" />
+              <rect x="85" y="145" width="145" height="92" rx="4" fill="url(#screenGlow)" opacity="0.88" />
+              <rect x="255" y="128" width="170" height="122" rx="8" fill="#171923" stroke="#3c2f29" stroke-width="4" />
+              <rect x="265" y="138" width="150" height="98" rx="4" fill="#2a3142" />
+              <rect x="280" y="154" width="68" height="12" rx="3" fill="#ff632d" />
+              <rect x="280" y="176" width="115" height="8" rx="3" fill="#6b7794" />
+              <rect x="280" y="194" width="90" height="8" rx="3" fill="#6b7794" />
+              <!-- Desk -->
+              <rect x="30" y="295" width="660" height="110" fill="#151214" />
+              <!-- Collaborator 1 -->
+              <circle cx="465" cy="155" r="27" fill="#d9a585" />
+              <path d="M438 150c2-20 18-30 34-24 14 5 22 16 20 30-9-9-18-12-28-11-10 1-19 3-26 5z" fill="#2a1d19" />
+              <path d="M415 295c6-58 26-95 58-95 34 0 54 37 58 95H415z" fill="#2c303a" />
+              <!-- Collaborator 2 -->
+              <circle cx="575" cy="138" r="30" fill="#e5b394" />
+              <path d="M545 133c3-23 22-33 41-27 16 5 24 19 21 35-10-10-21-13-33-12-11 1-21 2-29 4z" fill="#201613" />
+              <path d="M500 295c8-68 38-112 82-112 45 0 74 44 82 112H500z" fill="#1b1d24" />
+            </svg>
+
+            <button
+              class="play-button"
+              type="button"
+              popovertarget="video-preview-modal"
+              aria-label="Play product walkthrough preview"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5-11-6.5z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Native Top-Layer Video Preview Popover (Zero JS) -->
+    <div id="video-preview-modal" class="video-popover" popover="auto" aria-label="Product walkthrough">
+      <div class="video-popover-head">
+        <h3>Andromeda Product Walkthrough</h3>
+        <button class="close-popover" type="button" popovertarget="video-preview-modal" popovertargetaction="hide" aria-label="Close preview">
+          ✕
+        </button>
+      </div>
+      <p>
+        Explore how real-time multiplayer prototyping, auto-layout tokens, and one-click developer handoff work together inside Andromeda.
+      </p>
+      <a class="btn btn-primary" href="#features">Explore Elements</a>
+    </div>
+
+    <!-- Split Feature 1 -->
+    <section id="insights" class="section split-section">
+      <div class="container split-grid">
+        <div class="split-copy">
+          <p class="eyebrow">Primary Feature</p>
+          <h2>You Will Not Miss Your All Misunderstandings</h2>
+          <p>
+            Keep every stakeholder aligned with live review sessions, inline design notes, and structured approval threads right inside your workspace.
+          </p>
+        </div>
+
+        <div class="split-visual">
+          <div class="ui-card profile-widget">
+            <div class="hex-badge" aria-hidden="true">UR</div>
+            <p class="widget-name">Olivia Anderson</p>
+            <p class="widget-role">Design Sprint Host</p>
+            <span class="pill-outline">JOIN A MEETING</span>
+            <dl class="mini-stats">
+              <div>
+                <dt>Drafts</dt>
+                <dd>620</dd>
+              </div>
+              <div>
+                <dt>Flows</dt>
+                <dd>598</dd>
+              </div>
+              <div>
+                <dt>Notes</dt>
+                <dd>180</dd>
+              </div>
+              <div>
+                <dt>Live</dt>
+                <dd>200</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="float-card float-mid-left">
+            <span class="mini-portrait p-2" aria-hidden="true">AL</span>
+            <div>
+              <strong>Alex Lin</strong>
+              <span>Reviewed 2m ago</span>
+            </div>
+          </div>
+
+          <div class="float-card float-mid-right">
+            <span class="mini-portrait p-4" aria-hidden="true">NR</span>
+            <div>
+              <strong>Nadia Rose</strong>
+              <span>Joined room</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Feature 2 -->
+    <section id="analytics" class="section split-section split-reverse">
+      <div class="container split-grid">
+        <div class="split-visual">
+          <div class="ui-card donut-widget">
+            <div class="donut-ring" role="img" aria-label="Component adoption breakdown chart">
+              <div class="donut-hole">
+                <span>100%</span>
+                <small>Synced</small>
+              </div>
+            </div>
+            <ul class="donut-legend">
+              <li><span class="swatch s-orange"></span>Prototypes <strong>42%</strong></li>
+              <li><span class="swatch s-amber"></span>Wireframes <strong>28%</strong></li>
+              <li><span class="swatch s-coral"></span>Components <strong>18%</strong></li>
+              <li><span class="swatch s-navy"></span>Tokens <strong>12%</strong></li>
+            </ul>
+          </div>
+
+          <div class="float-card float-top-right">
+            <span class="mini-portrait p-1" aria-hidden="true">JM</span>
+            <div>
+              <strong>Jake Miller</strong>
+              <span>Published v3.2</span>
+            </div>
+          </div>
+
+          <div class="float-card float-bot-left">
+            <span class="mini-portrait p-3" aria-hidden="true">KL</span>
+            <div>
+              <strong>Kara Lee</strong>
+              <span>Token updated</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-copy">
+          <p class="eyebrow">Advanced Tools</p>
+          <h2>Say Hello To No-Code The Advance Creation</h2>
+          <p>
+            Turn static frames into responsive interactions, reusable design tokens, and production-ready CSS specs without writing repetitive boilerplate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section testimonials">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Experience Speaks Out</p>
+          <h2>OUR TESTIMONIALS</h2>
+          <p class="section-desc">
+            Trusted by thousands of designers and product teams shipping cleaner interfaces every day.
+          </p>
+        </header>
+
+        <div class="testimonial-stage">
+          <!-- Left Cluster -->
+          <div class="cluster cluster-left" aria-hidden="true">
+            <span class="amber-blob"></span>
+            <div class="mini-quote-chip chip-1">
+              <span class="mini-portrait p-1">AR</span>
+              <div><strong>Aria R.</strong><span>Product Lead</span></div>
+            </div>
+            <div class="mini-quote-chip chip-2">
+              <span class="mini-portrait p-2">TM</span>
+              <div><strong>Toby M.</strong><span>UI Designer</span></div>
+            </div>
+            <div class="mini-quote-chip chip-3">
+              <span class="mini-portrait p-4">LW</span>
+              <div><strong>Lina W.</strong><span>Founder</span></div>
+            </div>
+          </div>
+
+          <!-- Featured Quote -->
+          <article class="quote-center">
+            <blockquote class="quote-bubble">
+              <span class="quote-marks" aria-hidden="true">“</span>
+              <p>
+                Andromeda cut our prototype review cycle in half. Sharing interactive flows with engineers and clients feels effortless and remarkably fast.
+              </p>
+            </blockquote>
+            <div class="quote-author">
+              <span class="author-avatar" aria-hidden="true">DC</span>
+              <strong>David Cameron</strong>
+              <span>Principal Product Designer</span>
+            </div>
+          </article>
+
+          <!-- Right Cluster -->
+          <div class="cluster cluster-right" aria-hidden="true">
+            <span class="amber-blob"></span>
+            <div class="mini-quote-chip chip-1">
+              <span class="mini-portrait p-3">HS</span>
+              <div><strong>Hana S.</strong><span>UX Lead</span></div>
+            </div>
+            <div class="mini-quote-chip chip-2">
+              <span class="mini-portrait p-1">RK</span>
+              <div><strong>Ryan K.</strong><span>CTO</span></div>
+            </div>
+            <div class="mini-quote-chip chip-3">
+              <span class="mini-portrait p-2">MP</span>
+              <div><strong>Maya P.</strong><span>Design Ops</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pager-dots" aria-hidden="true">
+          <span class="pager-dot"></span>
+          <span class="pager-dot is-active"></span>
+          <span class="pager-dot"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4.5 14.5C4.5 19.7467 8.7533 24 14 24C19.2467 24 23.5 19.7467 23.5 14.5C23.5 12.1 22.6 9.9 21.1 8.2L17.9 11.4C18.6 12.2 19 13.3 19 14.5C19 17.2614 16.7614 19.5 14 19.5C11.2386 19.5 9 17.2614 9 14.5C9 13.3 9.4 12.2 10.1 11.4L6.9 8.2C5.4 9.9 4.5 12.1 4.5 14.5Z" fill="var(--accent)" />
+            <circle cx="14" cy="11.5" r="2.8" fill="var(--accent)" />
+          </svg>
+          <span class="brand-name">Andromeda</span>
+        </a>
+        <p>
+          An intuitive workspace for modern teams to design, prototype, and ship cohesive digital products.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Socials</h3>
+        <p><a href="mailto:info@andromeda.io">info@andromeda.io</a></p>
+        <ul class="social-row">
+          <li><a href="#footer" aria-label="Facebook">f</a></li>
+          <li><a href="#footer" aria-label="Twitter">t</a></li>
+          <li><a href="#footer" aria-label="LinkedIn">in</a></li>
+          <li><a href="#footer" aria-label="Instagram">ig</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#features">About</a></li>
+          <li><a href="#video-showcase">Services</a></li>
+          <li><a href="#footer">Terms and Conditions</a></li>
+          <li><a href="#footer">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Location &amp; Contact</h3>
+        <p>2118 Thornridge Cir. Syracuse, Connecticut 35624</p>
+        <p class="footer-phone">+1 (208) 555-0112</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>Designed &amp; Built in Pure HTML &amp; CSS — Inspired by <span>Andromeda</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
