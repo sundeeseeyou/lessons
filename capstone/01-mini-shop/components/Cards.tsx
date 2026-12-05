@@ -13,8 +13,8 @@ export default async function CardPrice({ searchParams }: Props) {
     <>
       <p className="relative pb-8">Searching: {q}</p>
       <div className="lg:grid lg:grid-cols-3 gap-8">
-        {found.map((x, index) => (
-          <Link href={`/products/${x.slug}`} key={index}>
+        {found.map((x) => (
+          <Link href={`/products/${x.slug}`} key={x.id}>
             <div className="flex flex-col rounded-[20px] p-4 border border-line bg-base shadow-xs hover:border-foreground/20 transition-colors duration-500 ease-in-out">
               <div className="flex flex-col text-8xl justify-center items-center bg-orange-900/15 aspect-3/2 rounded-md">
                 {x.emoji}
