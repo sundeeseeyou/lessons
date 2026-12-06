@@ -1,0 +1,17 @@
+import Link from "next/link";
+
+export default function RoundFourPage() {
+  return (
+    <main className="mx-auto max-w-2xl space-y-6 p-8">
+      <Link href="/hooks-drill" className="text-sm underline">
+        ← Kembali ke Hooks Drill
+      </Link>
+      <h1 className="text-2xl font-bold">Ronde 4 — URL State &amp; Context Dasar</h1>
+      <p className="text-sm opacity-75">
+        4A: Filter Warna URL (<code>useRouter</code> +{" "}
+        <code>useSearchParams</code>) · 4B: Papan Nama Global (
+        <code>useContext</code>)
+      </p>
+    </main>
+  );
+}
