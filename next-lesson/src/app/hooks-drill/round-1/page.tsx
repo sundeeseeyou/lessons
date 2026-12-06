@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Counter from "./MiniCounter";
-import InputFocus from "../round-2/FocusInput";
+import InputFocus from "./InputFocus";
 
 export default function RoundOnePage() {
   return (
