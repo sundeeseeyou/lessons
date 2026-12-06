@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NameCard from "./NameCard";
 
 export default function RoundTwoPage() {
   return (
@@ -6,11 +7,16 @@ export default function RoundTwoPage() {
       <Link href="/hooks-drill" className="text-sm underline">
         ← Kembali ke Hooks Drill
       </Link>
-      <h1 className="text-2xl font-bold">Ronde 2 — Teks Live &amp; Efek Pertama</h1>
+      <h1 className="text-2xl font-bold">
+        Ronde 2 — Teks Live &amp; Efek Pertama
+      </h1>
       <p className="text-sm opacity-75">
         2A: Kartu Nama Live (<code>useState</code>) · 2B: Judul Tab Browser (
         <code>useEffect</code>)
       </p>
+      <section className="flex flex-col p-8 bg-gray-200 rounded-md">
+        <NameCard />
+      </section>
     </main>
   );
 }
