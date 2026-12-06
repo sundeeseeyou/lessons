@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ThemeContext } from "./ThemeContext";
 import ThemeLabel from "./ThemeLabel";
 
 export const metadata: Metadata = {

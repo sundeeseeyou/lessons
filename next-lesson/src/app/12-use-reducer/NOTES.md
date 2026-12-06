@@ -3,7 +3,7 @@
 ## Experience:
 
 - useReducer digunakan sebagai alternative penggunaan useState jika logic nya terlalu rumit.
-- Hooks ini sama seperti hook lient yang berjalan di sisi client.
+- Hooks ini sama seperti hook client yang berjalan di sisi client.
   <!-- TYPO: "lient" -> "client". -->
 
 ## Implementation:
@@ -21,7 +21,7 @@ const [state, dispatch] = useReducer(reducer, initialArg, init?);
 
   <!-- FIX: switch bukan looping, jadi tidak ada risiko looping. Di dalam reducer, setiap case biasanya langsung `return stateBaru;` sehingga `break` tidak diperlukan karena return langsung menyelesaikan fungsi. `default` case memang wajib/sangat disarankan mengembalikan current state sebagai fallback jika action tidak dikenali. -->
 
-- pastikan initiate type terutama dalam epnggunaan typescript
+- pastikan initiate type terutama dalam penggunaan typescript
   <!-- TYPO: "epnggunaan" -> "penggunaan". -->
 - Pisahkan type ke dalam file src/types jika type itu digunakan di lebih dari 1 tempat
 

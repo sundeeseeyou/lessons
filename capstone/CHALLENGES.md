@@ -16,6 +16,7 @@ Rules:
   lessons didn't stick yet, so you know what to review:
   ```md
   ## Forgotten list
+
   - 01: generateStaticParams (step C2)
   - 08: router.replace (step D2)
   - 08: passing searchParams into Suspense (step D3)
@@ -33,15 +34,15 @@ live in a TS array.
 
 **The finished shop:**
 
-| URL                       | What it shows                              |
-| ------------------------- | ------------------------------------------ |
-| `/`                       | Product cards + a search box               |
-| `/?q=kopi`                | Only the products that match "kopi"        |
-| `/products/latte`         | One product + an "Add to cart" button      |
-| `/products/nope`          | Your own 404 page                          |
-| `/cart`                   | The cart: + / − buttons, empty, total      |
-| `/api/products`           | All products as JSON                       |
-| `/api/products/latte`     | One product as JSON, or status 404         |
+| URL                   | What it shows                         |
+| --------------------- | ------------------------------------- |
+| `/`                   | Product cards + a search box          |
+| `/?q=kopi`            | Only the products that match "kopi"   |
+| `/products/latte`     | One product + an "Add to cart" button |
+| `/products/nope`      | Your own 404 page                     |
+| `/cart`               | The cart: + / − buttons, empty, total |
+| `/api/products`       | All products as JSON                  |
+| `/api/products/latte` | One product as JSON, or status 404    |
 
 The header (shop name, cart badge, dark mode button) shows on every page.
 
@@ -146,6 +147,7 @@ Your old `app/[slug]/` folder: delete it. Part C builds the page again in
 <summary>Hints C</summary>
 
 **C1**
+
 ```tsx
 // app/products/[slug]/page.tsx
 export default function ProductPage() {
@@ -154,9 +156,12 @@ export default function ProductPage() {
 ```
 
 **C2**
+
 - The page gets `props`. `props.params` is a Promise, so the page must be `async` and `await` it:
   ```tsx
-  export default async function ProductPage(props: PageProps<"/products/[slug]">) {
+  export default async function ProductPage(
+    props: PageProps<"/products/[slug]">,
+  ) {
     const { slug } = await props.params;
     return <p>{slug}</p>;
   }
@@ -179,6 +184,7 @@ export default function ProductPage() {
   - A `<Suspense>` inside the page's JSX doesn't help: the page `await`s before its JSX exists. A `<Suspense>` in `app/products/layout.tsx` doesn't cover moving from one product to another, because that layout doesn't re-render.
 
 **C3**
+
 - `.find` gives the first item that matches, or `undefined` if nothing matches:
   ```tsx
   const product = PRODUCTS.find((p) => p.slug === slug);
@@ -190,13 +196,16 @@ export default function ProductPage() {
 - Show **one** product: `{product.name}`. No `.map` here.
 
 **C5**
-- `` href={`/products/${x.slug}`} ``. The `/` at the start means "from the root of the site". Without it, the link depends on which page you're on.
+
+- ``href={`/products/${x.slug}`}``. The `/` at the start means "from the root of the site". Without it, the link depends on which page you're on.
 - `Cards.tsx` has no state and no clicks, so it doesn't need `"use client"`. Remove it.
 
 **C6**
+
 - The file name must be exactly `app/not-found.tsx`. It's a normal component with a `<Link href="/">`.
 
 **C7**
+
 - Replace the temporary `if (!product) return <p>Not found</p>;` with:
   ```tsx
   import { notFound } from "next/navigation";
@@ -206,6 +215,7 @@ export default function ProductPage() {
 - Still a red "blocking-route" error on `/products/nope`? Add `app/products/[slug]/loading.tsx` with any short text (e.g. `<p>Loading...</p>`).
 
 **C8**
+
 - Add this to the product page file, outside the page function. It finds the product again, the same way as C3:
   ```tsx
   export async function generateMetadata(props: PageProps<"/products/[slug]">) {
@@ -248,9 +258,9 @@ D4 needs three methods that lessons 00–15 didn't teach. Lesson 08 only
 **sorted** (`.sort`); D4 **filters**.
 
 ```ts
-"Bandung".toLowerCase();           // "bandung"   every letter becomes lower case
-"bandung".includes("dun");         // true        does this text contain "dun"?
-"bandung".includes("xyz");         // false
+"Bandung".toLowerCase(); // "bandung"   every letter becomes lower case
+"bandung".includes("dun"); // true        does this text contain "dun"?
+"bandung".includes("xyz"); // false
 [1, 2, 3, 4].filter((n) => n > 2); // [3, 4]      keeps the items that give true
 ```
 
@@ -260,11 +270,11 @@ and run it, or into the browser console.
 ```ts
 const CITIES = ["Bandung", "Jakarta", "Bogor", "Bekasi"];
 
-const search = "BA";                    // what the user typed
-const keyword = search.toLowerCase();   // "ba"
+const search = "BA"; // what the user typed
+const keyword = search.toLowerCase(); // "ba"
 
-const result = CITIES.filter((city) =>
-  city.toLowerCase().includes(keyword)  // "bandung".includes("ba") → true
+const result = CITIES.filter(
+  (city) => city.toLowerCase().includes(keyword), // "bandung".includes("ba") → true
 );
 
 console.log(result); // ["Bandung"]
@@ -284,27 +294,29 @@ you run it.
 
 **From the example to D4:**
 
-| Example                   | D4                                                 |
-| ------------------------- | -------------------------------------------------- |
-| `CITIES` (strings)        | `PRODUCTS` (objects)                               |
-| `city`                    | `p` (one product)                                  |
-| `city.toLowerCase()`      | `p.name.toLowerCase()` (check the product's name)  |
-| `search = "BA"`           | `q` from the URL (may be missing: `(q ?? "")`)     |
-| `result`                  | `found`, then `.map` over `found`                  |
+| Example              | D4                                                |
+| -------------------- | ------------------------------------------------- |
+| `CITIES` (strings)   | `PRODUCTS` (objects)                              |
+| `city`               | `p` (one product)                                 |
+| `city.toLowerCase()` | `p.name.toLowerCase()` (check the product's name) |
+| `search = "BA"`      | `q` from the URL (may be missing: `(q ?? "")`)    |
+| `result`             | `found`, then `.map` over `found`                 |
 
-- [] D4. Show only the products whose name contains the search text. Upper or lower case doesn't matter. An empty search shows all products.
+- [x] D4. Show only the products whose name contains the search text. Upper or lower case doesn't matter. An empty search shows all products.
   - Done when: "kopi" and "KOPI" show the same cards.
 
-- [ ] D5. When nothing matches, show "Produk tidak ditemukan" instead of the cards.
+- [x] D5. When nothing matches, show "Produk tidak ditemukan" instead of the cards.
   - Done when: "zzz" shows the message.
 
 <details>
 <summary>Hints D</summary>
 
 **D1**
+
 - A client component (`"use client"`) with `useState("")` and `value` / `onChange` on the input.
 
 **D2**
+
 - Add `useRouter` from `next/navigation`. In `onChange`, after setting the state:
   ```tsx
   router.replace(`/?q=${encodeURIComponent(e.target.value)}`);
@@ -313,6 +325,7 @@ you run it.
 - `replace` instead of `push`: `push` adds one Back-button step for every letter you type.
 
 **D3**
+
 - The home page gets `props.searchParams` (a Promise). **Don't** `await` it in the page. Pass it to the list, inside `<Suspense>`:
   ```tsx
   // app/page.tsx
@@ -341,6 +354,7 @@ you run it.
 - `async` components can't have `"use client"`. If C5 didn't remove it, remove it now.
 
 **D4**
+
 - `q` may be missing. Make it a lowercase string first:
   ```tsx
   const query = (q ?? "").toString().toLowerCase();
@@ -350,6 +364,7 @@ you run it.
 - `"anything".includes("")` is `true`, so an empty search keeps every product.
 
 **D5**
+
 - `found.length === 0` means nothing matched.
 
 </details>
@@ -378,11 +393,11 @@ Neighbours can't pass props to each other. That's the same problem as lesson
 11 (header and page), so the answer is the same: **context**. The new part is
 that the provider holds a `useReducer` instead of a `useState`:
 
-| Lesson 12                                   | Capstone                                        |
-| ------------------------------------------- | ----------------------------------------------- |
-| `useReducer` inside `Shop.tsx`              | `useReducer` inside `CartProvider`              |
+| Lesson 12                                   | Capstone                                              |
+| ------------------------------------------- | ----------------------------------------------------- |
+| `useReducer` inside `Shop.tsx`              | `useReducer` inside `CartProvider`                    |
 | `cart` and `dispatch` used in the same file | the provider puts `{ cart, dispatch }` on the context |
-| buttons call `dispatch` in the same file    | any component calls `useCart()`, then `dispatch` |
+| buttons call `dispatch` in the same file    | any component calls `useCart()`, then `dispatch`      |
 
 **Analogy.** Lesson 12 was a cashier inside one counter. Now the shop has
 three counters (header, product page, cart page), so the cashier moves to the
@@ -461,7 +476,9 @@ export default function NotifButtons() {
   const { dispatch } = useNotif();
   return (
     <div className="flex gap-2">
-      <button onClick={() => dispatch({ type: "add" })}>New notification</button>
+      <button onClick={() => dispatch({ type: "add" })}>
+        New notification
+      </button>
       <button onClick={() => dispatch({ type: "clear" })}>Clear</button>
     </div>
   );
@@ -470,15 +487,15 @@ export default function NotifButtons() {
 
 The header and the page never talk to each other. Both talk to the provider.
 
-| Notification bell (example)      | Mini Shop cart (your steps)                                |
-| -------------------------------- | ---------------------------------------------------------- |
-| `context/NotifContext.tsx`       | `context/CartContext.tsx`                                  |
-| state: a number, starts at `0`   | state: an array of cart items, starts at `[]`              |
-| notes: `add`, `clear`            | notes: `add` (a product), `remove` (an id), `clear`        |
-| reducer: `count + 1`             | reducer: lesson 12's `cartReducer`                         |
-| `useNotif()`                     | `useCart()`                                                |
-| `Bell` shows the number          | `CartBadge` shows how many items are in the cart           |
-| `NotifButtons` sends `add`       | `AddToCartButton` sends `{ type: "add", payload: product }` |
+| Notification bell (example)    | Mini Shop cart (your steps)                                 |
+| ------------------------------ | ----------------------------------------------------------- |
+| `context/NotifContext.tsx`     | `context/CartContext.tsx`                                   |
+| state: a number, starts at `0` | state: an array of cart items, starts at `[]`               |
+| notes: `add`, `clear`          | notes: `add` (a product), `remove` (an id), `clear`         |
+| reducer: `count + 1`           | reducer: lesson 12's `cartReducer`                          |
+| `useNotif()`                   | `useCart()`                                                 |
+| `Bell` shows the number        | `CartBadge` shows how many items are in the cart            |
+| `NotifButtons` sends `add`     | `AddToCartButton` sends `{ type: "add", payload: product }` |
 
 #### Steps
 
@@ -519,6 +536,7 @@ The header and the page never talk to each other. Both talk to the provider.
 <summary>Hints E</summary>
 
 **E1**
+
 - Types for a cart line (a product plus a quantity):
   ```tsx
   import { PRODUCTS, type Product } from "@/data/products";
@@ -540,15 +558,18 @@ The header and the page never talk to each other. Both talk to the provider.
 - `CartBadge` is a client component. `Header` can stay a server component.
 
 **E2**
+
 ```tsx
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const fakeCart = [{ ...PRODUCTS[0], qty: 2 }];
   return <CartContext value={{ cart: fakeCart }}>{children}</CartContext>;
 }
 ```
+
 - In `app/layout.tsx`, wrap `<Header />` and `{children}` with `<CartProvider>`.
 
 **E3**
+
 - Bring lesson 12's `CartAction` and `cartReducer` into `CartContext.tsx`. Keep only the `add` case for now.
 - The context now holds `cart` **and** `dispatch`, so its type and default change:
   ```tsx
@@ -569,6 +590,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   ```
 
 **E4**
+
 - The product page stays a server component. The button is a client component that gets the product as a prop:
   ```tsx
   <AddToCartButton product={product} />
@@ -576,6 +598,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 - Inside the button: `dispatch({ type: "add", payload: product })`.
 
 **E5**
+
 - Same as `useNotif()` in the worked example:
   ```tsx
   export function useCart() {
@@ -584,12 +607,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   ```
 
 **E6**
+
 - `components/CartView.tsx` (client) does the work. `app/cart/page.tsx` just shows `<CartView />`.
 
 **E7**
+
 - "+" can send the same `add` note. "−" is lesson 12's `remove` note.
 
 **E8**
+
 - `clear` returns `[]`. Total price: `cart.reduce((sum, item) => sum + item.price * item.qty, 0)`.
 
 </details>
@@ -646,13 +672,16 @@ Same as lesson 11, in a new project.
 <summary>Hints G</summary>
 
 **G1**
+
 - `app/error.tsx`, a client component, props `{ error, retry }` (lesson 09 step 3).
 - In dev, Next.js shows its own red overlay first. Close it to see your screen.
 
 **G2**
+
 - `app/api/products/route.ts`, same shape as lesson 15's `GET`.
 
 **G3**
+
 - `app/api/products/[slug]/route.ts`. A route handler gets the URL's slug in its **second** argument:
   ```ts
   export async function GET(

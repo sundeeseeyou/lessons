@@ -10,6 +10,7 @@
 
 - Challenge D1, i must check Lesson 4 to see an input with onChange function.
 - Challenge D2, I check the use of hook usePathname and useRouter to alter the url on address bar
+- Challenge D4, I just found out that props is one way, only from parent to it's children, not vice verca
 
 ## Quiz Answers:
 
