@@ -18,6 +18,7 @@ export default function Home() {
           ))}
         </ol>
       </nav>
+      <Link href="/hooks-drill">Practice Hooks</Link>
     </section>
   );
 }

@@ -1,7 +1,8 @@
 # Hooks Drill Lab (Selang-Seling: Mudah → Rumit)
 
 Aturan main:
-- **Selang-seling sengaja dibuat:** soal sulit selalu diselingi soal gampang/visual supaya nggak jenuh saat *stuck*.
+
+- **Selang-seling sengaja dibuat:** soal sulit selalu diselingi soal gampang/visual supaya nggak jenuh saat _stuck_.
 - **Mulai dari data paling receh:** angka, teks, warna — tanpa objek toko dulu.
 - **Boleh intip Contekan Pola** di bawah saat lupa sintaks, tutup lagi, lalu ketik sendiri.
 
@@ -11,21 +12,21 @@ Buka di browser: `http://localhost:3000/hooks-drill` (`pnpm dev` di folder `next
 
 ## Contekan Pola Cepat
 
-| Hook | Dipakai untuk | Bentuk minimal |
-| --- | --- | --- |
-| `useState` | Simpan 1 data lokal yang berubah saat diklik/diketik | `const [val, setVal] = useState(0)` |
-| `useRef` | Pegang elemen DOM langsung (mis. `.focus()`) | `const ref = useRef<HTMLInputElement>(null)` |
-| `useEffect` | Jalankan efek samping *setelah* render (title tab, timer, localStorage) | `useEffect(() => { ... return () => ... }, [deps])` |
-| `useRouter` / `useSearchParams` | Ubah dan baca query di URL (`?color=red`) | `router.replace("?color=red")` / `useSearchParams().get("color")` |
-| `useContext` | Bagi data antar komponen yang beda cabang (tanpa props) | `createContext` → `<Ctx value={...}>` → `useContext(Ctx)` |
-| `useReducer` | Kumpulkan banyak aksi ubah state di 1 tempat (`switch`) | `const [state, dispatch] = useReducer(reducer, init)` |
-| Custom Hook | Bungkus hook yang sering dipakai ulang jadi 1 fungsi `use...` | `export function useToggle(init = false) { ... }` |
+| Hook                            | Dipakai untuk                                                           | Bentuk minimal                                                    |
+| ------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `useState`                      | Simpan 1 data lokal yang berubah saat diklik/diketik                    | `const [val, setVal] = useState(0)`                               |
+| `useRef`                        | Pegang elemen DOM langsung (mis. `.focus()`)                            | `const ref = useRef<HTMLInputElement>(null)`                      |
+| `useEffect`                     | Jalankan efek samping _setelah_ render (title tab, timer, localStorage) | `useEffect(() => { ... return () => ... }, [deps])`               |
+| `useRouter` / `useSearchParams` | Ubah dan baca query di URL (`?color=red`)                               | `router.replace("?color=red")` / `useSearchParams().get("color")` |
+| `useContext`                    | Bagi data antar komponen yang beda cabang (tanpa props)                 | `createContext` → `<Ctx value={...}>` → `useContext(Ctx)`         |
+| `useReducer`                    | Kumpulkan banyak aksi ubah state di 1 tempat (`switch`)                 | `const [state, dispatch] = useReducer(reducer, init)`             |
+| Custom Hook                     | Bungkus hook yang sering dipakai ulang jadi 1 fungsi `use...`           | `export function useToggle(init = false) { ... }`                 |
 
 ---
 
 ## Ronde 1 — Fondasi Klik & DOM (`/hooks-drill/round-1`)
 
-- [ ] **1A. 🟢 Counter Mini (`useState` angka):**
+- [x] **1A. 🟢 Counter Mini (`useState` angka):**
   - Angka mulai `0`, tombol `+1`, `-1`, dan `Reset`.
 - [ ] **1B. 🟢 Fokus Otomatis (`useRef`):**
   - Buat `<input>` + tombol `"Fokus ke Input"`.
@@ -63,7 +64,7 @@ Buka di browser: `http://localhost:3000/hooks-drill` (`pnpm dev` di folder `next
 - [ ] **4A. 🟢 Filter Warna via URL (`useRouter` + `useSearchParams`):**
   - Buat 3 tombol: `Merah`, `Biru`, `Reset` yang mengubah URL ke `?color=red`, `?color=blue`, atau bersih (`usePathname()`).
   - Buat komponen kotak di sebelahnya yang membaca `useSearchParams().get("color")` dan ganti warna kotaknya.
-  - *Ingat:* komponen pemakai `useSearchParams()` dibungkus `<Suspense>` di `page.tsx`.
+  - _Ingat:_ komponen pemakai `useSearchParams()` dibungkus `<Suspense>` di `page.tsx`.
 - [ ] **4B. 🟡 Papan Nama Global (`useContext` super mini):**
   - Buat `NameContext.tsx` (`"use client"`) berisi `NameContext` + `NameProvider` yang memegang `useState("Guest")`.
   - Komponen `NameInput` (di bawah) punya `<input>` untuk ganti nama.
@@ -77,8 +78,8 @@ Buka di browser: `http://localhost:3000/hooks-drill` (`pnpm dev` di folder `next
 - [ ] **5A. 🟢 Bikin Hook Sendiri (`useToggle`):**
   - Buat file `use-toggle.ts` berisi `export function useToggle(initial = false)` yang mengembalikan `[value, toggle]`.
   - Pakai `useToggle` itu untuk **2 fitur berbeda** sekaligus di halaman:
-    1) Tombol `"Show / Hide Rahasia"` (tampilkan/sembunyikan `<p>`),
-    2) Tombol `"Mode Gelap Kotak"` (ubah warna kotak).
+    1. Tombol `"Show / Hide Rahasia"` (tampilkan/sembunyikan `<p>`),
+    2. Tombol `"Mode Gelap Kotak"` (ubah warna kotak).
 - [ ] **5B. 🔴 Counter Poin (`useReducer` dasar, 1 komponen):**
   - State: `number` mulai `0`.
   - Buat fungsi `pointsReducer(state: number, action: { type: "plus10" | "minus5" | "reset" }): number`.
