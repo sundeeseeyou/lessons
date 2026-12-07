@@ -65,7 +65,7 @@ Buka di browser: `http://localhost:3000/hooks-drill` (`pnpm dev` di folder `next
   - Buat 3 tombol: `Merah`, `Biru`, `Reset` yang mengubah URL ke `?color=red`, `?color=blue`, atau bersih (`usePathname()`).
   - Buat komponen kotak di sebelahnya yang membaca `useSearchParams().get("color")` dan ganti warna kotaknya.
   - _Ingat:_ komponen pemakai `useSearchParams()` dibungkus `<Suspense>` di `page.tsx`.
-- [ ] **4B. 🟡 Papan Nama Global (`useContext` super mini):**
+- [x] **4B. 🟡 Papan Nama Global (`useContext` super mini):**
   - Buat `NameContext.tsx` (`"use client"`) berisi `NameContext` + `NameProvider` yang memegang `useState("Guest")`.
   - Komponen `NameInput` (di bawah) punya `<input>` untuk ganti nama.
   - Komponen `NameBadge` (di atas) membaca `useContext(NameContext)` dan tampil `"Halo, {name}"`.
