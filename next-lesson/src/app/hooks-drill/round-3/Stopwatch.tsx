@@ -19,24 +19,18 @@ export default function Stopwatch() {
   return (
     <>
       <section className="flex flex-row justify-around items-center gap-4">
-        <div className="flex justify-center items-center text-4xl w-2/3">
+        <div className="flex justify-center items-center text-4xl w-2/3 bg-white">
           {seconds}
         </div>
         <button
           type="button"
           className="flex justify-center items-center w-8 h-8 bg-gray-300 rounded-md hover:cursor-pointer active:scale-95"
-          onClick={() => setRunning(true)}
+          onClick={() => setRunning((r) => !r)}
         >
-          <PiPlayBold />
+          {running === false ? <PiPlayBold /> : <PiPauseBold />}
         </button>
 
-        <button
-          type="button"
-          className="flex justify-center items-center w-8 h-8 bg-gray-300 rounded-md hover:cursor-pointer active:scale-95"
-          onClick={() => setRunning(false)}
-        >
-          <PiPauseBold />
-        </button>
+        {/*pn*/}
         <button
           type="button"
           className="flex justify-center items-center w-8 h-8 bg-gray-300 rounded-md hover:cursor-pointer active:scale-95"
