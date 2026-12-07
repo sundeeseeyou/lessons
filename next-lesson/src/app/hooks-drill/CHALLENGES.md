@@ -28,7 +28,7 @@ Buka di browser: `http://localhost:3000/hooks-drill` (`pnpm dev` di folder `next
 
 - [x] **1A. 🟢 Counter Mini (`useState` angka):**
   - Angka mulai `0`, tombol `+1`, `-1`, dan `Reset`.
-- [ ] **1B. 🟢 Fokus Otomatis (`useRef`):**
+- [x] **1B. 🟢 Fokus Otomatis (`useRef`):**
   - Buat `<input>` + tombol `"Fokus ke Input"`.
   - Klik tombol → kursor langsung masuk ke `<input>` (`inputRef.current?.focus()`).
 
@@ -36,10 +36,10 @@ Buka di browser: `http://localhost:3000/hooks-drill` (`pnpm dev` di folder `next
 
 ## Ronde 2 — Teks Live & Efek Pertama (`/hooks-drill/round-2`)
 
-- [ ] **2A. 🟢 Kartu Nama Live (`useState` teks & boolean):**
+- [x] **2A. 🟢 Kartu Nama Live (`useState` teks & boolean):**
   - Input teks `name` + tombol toggle `"Mode VIP"` (`true`/`false`).
   - Di bawahnya tampil kartu nama yang langsung berubah teks & warnanya saat diketik/diklik.
-- [ ] **2B. 🟡 Ubah Judul Tab Browser (`useEffect` dasar):**
+- [x] **2B. 🟡 Ubah Judul Tab Browser (`useEffect` dasar):**
   - Buat tombol klik hitung `count` (`useState`).
   - Tambah `useEffect` dengan dependency `[count]` untuk ubah `document.title = \`Klik ${count}x\``.
   - Cek di judul tab browser atas apakah ikut berubah tiap kali diklik.
@@ -48,10 +48,10 @@ Buka di browser: `http://localhost:3000/hooks-drill` (`pnpm dev` di folder `next
 
 ## Ronde 3 — Array & Timer Cleanup (`/hooks-drill/round-3`)
 
-- [ ] **3A. 🟢 Daftar Keinginan (`useState` array):**
+- [x] **3A. 🟢 Daftar Keinginan (`useState` array):**
   - Input teks + tombol `Tambah` → masukkan ke array pakai spread `[...items, text]`.
   - Tambah tombol `Hapus` di tiap baris pakai `.filter()`.
-- [ ] **3B. 🟡 Stopwatch 1 Detik (`useEffect` + cleanup):**
+- [x] **3B. 🟡 Stopwatch 1 Detik (`useEffect` + cleanup):**
   - State `seconds` mulai `0` dan state `running` (`false`).
   - Saat `running === true`, jalankan `setInterval(() => setSeconds((s) => s + 1), 1000)` di dalam `useEffect(..., [running])`.
   - **Wajib** `return () => clearInterval(id)` supaya saat di-Pause atau pindah halaman, timernya berhenti dan tidak ngebut.

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NameCard from "./NameCard";
+import TitleCounter from "./TitleCounter";
 
 export default function RoundTwoPage() {
   return (
@@ -16,6 +17,9 @@ export default function RoundTwoPage() {
       </p>
       <section className="flex flex-col p-8 bg-gray-200 rounded-md">
         <NameCard />
+      </section>
+      <section className="flex flex-col p-8 bg-gray-200 rounded-md">
+        <TitleCounter />
       </section>
     </main>
   );
