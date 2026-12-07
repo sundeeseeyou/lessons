@@ -61,7 +61,7 @@ Buka di browser: `http://localhost:3000/hooks-drill` (`pnpm dev` di folder `next
 
 ## Ronde 4 — URL State & Context Dasar (`/hooks-drill/round-4`)
 
-- [ ] **4A. 🟢 Filter Warna via URL (`useRouter` + `useSearchParams`):**
+- [x] **4A. 🟢 Filter Warna via URL (`useRouter` + `useSearchParams`):**
   - Buat 3 tombol: `Merah`, `Biru`, `Reset` yang mengubah URL ke `?color=red`, `?color=blue`, atau bersih (`usePathname()`).
   - Buat komponen kotak di sebelahnya yang membaca `useSearchParams().get("color")` dan ganti warna kotaknya.
   - _Ingat:_ komponen pemakai `useSearchParams()` dibungkus `<Suspense>` di `page.tsx`.

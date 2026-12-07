@@ -7,10 +7,11 @@ export default function ThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only exists in the browser
     if (saved === "dark") setTheme("dark");
   }, []);
 

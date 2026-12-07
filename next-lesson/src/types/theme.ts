@@ -1,1 +1,1 @@
-export type ThemeValue = { theme: string; toggleTheme: () => void };
+export type ThemeValue = { theme: "light" | "dark"; toggleTheme: () => void };

@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, startTransition, act } from "react";
+import { useActionState } from "react";
 import { addName } from "./actions";
 
 export default function NameForm() {
