@@ -5,6 +5,7 @@ import { useState } from "react";
 export default function NameCard() {
   const [name, setName] = useState("");
   const [isVip, setIsVip] = useState(false);
+  const placeHolder = "...";
 
   return (
     <section className="flex flex-col gap-8">
@@ -25,9 +26,9 @@ export default function NameCard() {
         </button>
       </article>
       <div
-        className={` relative flex flex-col justify-start items-start px-8 p-8  ${isVip ? "bg-amber-100" : "bg-white"} aspect-3/2 rounded-md border border-gray-300`}
+        className={` relative flex flex-col justify-start items-start px-8 p-8  ${isVip ? "bg-amber-100" : "bg-white"} aspect-3/2 rounded-xl border border-gray-300 transition-colors duration-700 ease-in-out`}
       >
-        <h3 className="text-2xl font-bold">{name ? name : `Your Name`}</h3>
+        <h3 className="text-2xl font-bold">{name ? name : `${placeHolder}`}</h3>
         {isVip && (
           <p className="px-2 border border-amber-400 font-bold rounded-full text-white bg-amber-400 absolute right-8 top-8">
             VIP
