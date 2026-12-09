@@ -1,0 +1,24 @@
+import Link from "next/link";
+import ColorReader from "./ColorReader";
+import { ColorProvider } from "./ColorContext";
+
+export default function ExtraPage() {
+  return (
+    <main className="mx-auto max-w-2xl space-y-8 p-8">
+      <Link href="/hooks-drill" className="text-sm underline">
+        ← Kembali ke Hooks Drill
+      </Link>
+      <h1 className="text-2xl font-bold mt-8">
+        Ronde Extra — useContext &amp; setInterval
+      </h1>
+      <p className="text-sm opacity-75">
+        3A: Daftar Keinginan (<code>useState</code> array) · 3B: Stopwatch (
+        <code>useEffect</code> + cleanup)
+      </p>
+      <h3 className="text-3xl font-bold">Simple Wishlist</h3>
+      <ColorProvider>
+        <ColorReader />
+      </ColorProvider>
+    </main>
+  );
+}
