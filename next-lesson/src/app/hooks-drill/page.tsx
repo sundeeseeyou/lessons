@@ -37,6 +37,12 @@ const ROUNDS = [
     tags: "useReducer (payload) · useContext + useReducer",
     level: "Sedang → Boss",
   },
+  {
+    href: "/hooks-drill/extra",
+    title: "Extra Hooks Drill",
+    tags: "Necessary Hooks",
+    level: "Sedang → Boss",
+  },
 ];
 
 export default function HooksDrillHome() {
