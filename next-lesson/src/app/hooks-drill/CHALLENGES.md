@@ -296,11 +296,13 @@ export default function WordRotator() {
   - Pakai `useToggle` itu untuk **2 fitur berbeda** sekaligus di halaman:
     1. Tombol `"Show / Hide Rahasia"` (tampilkan/sembunyikan `<p>`),
     2. Tombol `"Mode Gelap Kotak"` (ubah warna kotak).
-- [ ] **5B. 🔴 Counter Poin (`useReducer` dasar, 1 komponen):**
-  - State: `number` mulai `0`.
-  - Buat fungsi `pointsReducer(state: number, action: { type: "plus10" | "minus5" | "reset" }): number`.
-  - Pakai `const [points, dispatch] = useReducer(pointsReducer, 0)`.
-  - Tambah 3 tombol: `+10`, `-5`, `Reset` yang memanggil `dispatch({ type: "..." })`.
+- [ ] **5B. 🔴 Pilih Jumlah Beli (`useReducer` dasar, 1 komponen):**
+  - Dipakai di dunia nyata: pemilih jumlah (`- 1 +`) di halaman produk toko online, dengan batas stok.
+  - State: `number` mulai `1`.
+  - Buat fungsi `quantityReducer(state: number, action: { type: "increase" | "decrease" | "reset" }): number`. Semua aturan ditaruh di dalam reducer: `increase` tidak melewati `5` (stok), `decrease` tidak turun di bawah `1`, `reset` kembali ke `1`.
+  - Pakai `const [quantity, dispatch] = useReducer(quantityReducer, 1)`.
+  - Tambah 3 tombol: `+`, `-`, `Reset` yang hanya memanggil `dispatch({ type: "..." })`.
+  - Selesai kalau: angka tidak pernah di bawah 1 atau di atas 5, dan tidak ada `if` pembatas di tombolnya (aturan batas hanya ada di reducer).
 
 ---
 
