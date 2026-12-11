@@ -39,7 +39,7 @@ export default function PromoBanner() {
         <p className="text-lg mb-3">{promo[index].subheading}</p>
         <button
           type="button"
-          onClick={() => setIndex((i) => (i - 1 + promo.length) % promo.length)}
+          onClick={() => setIndex((i) => (i + 1) % promo.length)}
           aria-label="Next Button"
           className="text-4xl absolute right-4"
         >
@@ -47,7 +47,7 @@ export default function PromoBanner() {
         </button>
         <button
           type="button"
-          onClick={() => setIndex((i) => (i - 1) % promo.length)}
+          onClick={() => setIndex((i) => (i - 1 + promo.length) % promo.length)}
           aria-label="Previous Button"
           className="text-4xl absolute left-4"
         >
