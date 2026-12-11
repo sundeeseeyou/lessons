@@ -231,36 +231,59 @@ export default function WordRotator() {
 
 </details>
 
+### Dipakai di mana
+
+| Soal                     | Dipakai di dunia nyata                                                   |
+| ------------------------ | ------------------------------------------------------------------------ |
+| E1 Warna Pilihan         | Pilihan tema aplikasi (warna aksen) yang dibaca banyak komponen          |
+| E2 Banner Promo Otomatis | Slider promo di toko online, berhenti saat kursor ada di atasnya         |
+| E3 Keranjang Mini        | Angka keranjang di header, tombol "Tambah" di tiap kartu produk          |
+| E4 Kirim Ulang OTP       | Tombol "Kirim ulang kode" di halaman login dan registrasi                |
+| E5 Sesi Habis Otomatis   | Peringatan "sesi berakhir" di internet banking dan dashboard admin       |
+
+### Beda contoh dengan soal
+
+| Contoh               | Soal | Yang berbeda                                                                                                |
+| -------------------- | ---- | ----------------------------------------------------------------------------------------------------------- |
+| A (bahasa sapaan)    | E1   | Nilainya warna, bukan `id`/`en`. Yang membaca berupa kotak berlatar warna. Pilihannya 3, bukan 2.          |
+| A (bahasa sapaan)    | E3   | Yang dibagikan angka dan fungsi buatanmu sendiri (tambah, kosongkan). Tombolnya ada di dalam komponen lain. |
+| B (kata berganti)    | E2   | Datanya teks promo. Ada tombol Berikutnya manual. Timer berhenti karena kursor, bukan tombol Stop.         |
+| B (kata berganti)    | E4   | Menghitung turun, bukan berputar. Berhenti sendiri di 0, bukan lewat tombol.                                |
+| A dan B digabung     | E5   | Timer hidup di dalam Provider. Komponen yang memakainya tidak punya state sendiri.                          |
+
 ### Soal
 
-- [ ] **E1. 🟢 Warna Pilihan (`useContext`, bertahap):**
-  - **a.** Buat context untuk warna (nilai default: abu-abu) dan satu komponen kotak yang membacanya. Selesai kalau: kotak menampilkan tulisan `gray`.
-  - **b.** Buat provider yang memberi nilai tetap `red`, lalu bungkus kotaknya. Selesai kalau: tulisannya jadi `red`.
-  - **c.** Provider sekarang menyimpan warna di state. Tambah komponen lain berisi tombol Merah, Biru, Hijau. Selesai kalau: klik tombol mengubah tulisan dan warna latar kotak.
-- [ ] **E2. 🟢 Lampu Kedip (`setInterval`):**
-  - **a.** Kotak yang warnanya tergantung nyala/mati, plus satu tombol sementara untuk membaliknya. Selesai kalau: klik mengganti warna.
-  - **b.** Hapus tombolnya, ganti dengan timer yang membalik tiap setengah detik. Selesai kalau: kotak berkedip sendiri dengan irama tetap.
-  - **c.** Tambah satu tombol Start/Stop (awalnya berhenti). Selesai kalau: Stop membekukan kedipan, dan Start melanjutkan dengan kecepatan yang sama.
-  - **d. Eksperimen:** hapus dulu cleanup-nya, klik Start/Stop beberapa kali, perhatikan apa yang terjadi. Kembalikan cleanup-nya, lalu refresh halaman.
-- [ ] **E3. 🟡 Skor Dua Tempat (`useContext` berisi aksi):**
-  - **a.** Context membagikan skor beserta dua aksi: tambah poin dan reset. Satu komponen menampilkan skor di atas, komponen lain berisi tombolnya. Selesai kalau: kedua tombol mengubah skor di atas.
-  - **b.** Taruh tombol-tombol itu di dalam sebuah komponen kartu. Kartu tidak membaca context dan tidak menerima skor. Selesai kalau: semuanya tetap jalan.
-- [ ] **E4. 🟡 Hitung Mundur (`setInterval` yang berhenti sendiri):**
-  - **a.** Mulai dari 10, berkurang tiap detik setelah Start, dan Pause menghentikannya.
-  - **b.** Di angka 0 berhenti sendiri dan muncul `Selesai!`. Selesai kalau: angka tidak pernah minus.
-  - **c.** Reset mengembalikan ke 10 dan diam.
-- [ ] **E5. 🔴 Timer Bersama (gabungan keduanya):**
-  - Provider menyimpan detik, status jalan/berhenti, dan timernya. Satu komponen hanya menampilkan detik, komponen lain hanya berisi Start/Pause dan Reset.
-  - Selesai kalau: semua jalan, dan kedua komponen itu tidak punya `useState` atau `useEffect` sendiri.
+- [x] **E1. 🟢 Warna Pilihan (`useContext` + state):**
+  - **a. Baca default.** Buat context untuk warna dengan nilai default `gray`, dan satu komponen kotak yang membacanya lalu menampilkan warnanya sebagai tulisan. Taruh kotak itu di halaman **tanpa Provider**. Selesai kalau: kotak menampilkan tulisan `gray`.
+  - **b. Provider + state + tombol.** Buat Provider yang menyimpan warna di `useState` (awalnya `gray`) dan membagikan warna beserta fungsi pengubahnya. Buat komponen lain berisi tombol Merah, Biru, Hijau yang memanggil fungsi pengubah itu. Bungkus kotak dan tombolnya dengan Provider di halaman. Selesai kalau: klik tombol mengubah tulisan **dan** warna latar kotak.
+- [ ] **E2. 🟢 Banner Promo Otomatis (`setInterval` + jeda):**
+  - **a. Banner manual.** Simpan 3 teks promo di sebuah array. Tampilkan satu banner dan tombol `Berikutnya`. Setelah banner terakhir, kembali ke yang pertama. Selesai kalau: klik terus-menerus berputar tanpa error.
+  - **b. Otomatis.** Pertahankan tombolnya, tambah timer yang berganti banner tiap 3 detik. Selesai kalau: banner berganti sendiri, dan tombol `Berikutnya` masih jalan.
+  - **c. Jeda saat kursor di atas banner.** Selesai kalau: kursor masuk membuat banner diam, kursor keluar melanjutkannya.
+  - **d. Eksperimen:** hapus dulu cleanup-nya, masuk-keluarkan kursor beberapa kali, perhatikan kecepatan banner. Kembalikan cleanup-nya, lalu refresh halaman.
+- [ ] **E3. 🟡 Keranjang Mini (`useContext` berisi aksi):**
+  - **a.** Context membagikan jumlah item beserta dua aksi buatanmu: tambah satu item dan kosongkan keranjang. Satu komponen header menampilkan `Keranjang: N`, komponen lain berisi tombol `Tambah` dan `Kosongkan`. Selesai kalau: kedua tombol mengubah angka di header.
+  - **b.** Pasang komponen tombol itu di dalam komponen kartu produk (nama dan harga bebas). Kartu sendiri tidak membaca context dan tidak menerima jumlah lewat props. Selesai kalau: semuanya tetap jalan, dan dua kartu produk di halaman sama-sama menambah ke keranjang yang sama.
+- [ ] **E4. 🟡 Kirim Ulang OTP (`setInterval` yang berhenti sendiri):**
+  - **a.** Tombol `Kirim OTP`. Setelah diklik, tombol nonaktif dan bertuliskan `Kirim ulang dalam 10 detik`. Selesai kalau: klik menonaktifkan tombol dan menampilkan angka 10. (Untuk latihan 10 detik, di aplikasi nyata biasanya 60.)
+  - **b.** Angkanya turun tiap detik. Selesai kalau: 10, 9, 8, dan seterusnya.
+  - **c.** Di angka 0 hitungan berhenti sendiri dan tombol aktif lagi dengan tulisan `Kirim ulang`. Selesai kalau: angka tidak pernah minus.
+  - **d.** Klik `Kirim ulang` mengulang hitungan dari 10. Selesai kalau: bisa diulang berkali-kali tanpa angka melompat.
+- [ ] **E5. 🔴 Sesi Habis Otomatis (gabungan keduanya):**
+  - Sesi berlangsung 30 detik untuk latihan (aslinya misalnya 15 menit).
+  - **a.** Provider menyimpan sisa detik (mulai 30) dan menjalankan timernya sejak halaman terbuka. Satu komponen badge menampilkan `Sesi berakhir dalam N detik`. Selesai kalau: angka turun sendiri.
+  - **b.** Komponen lain berisi tombol `Perpanjang sesi` yang mengembalikan sisa detik ke 30. Selesai kalau: klik mengembalikan ke 30 dan hitungan lanjut.
+  - **c.** Di 0 hitungan berhenti, badge menampilkan `Sesi habis, silakan login ulang`, dan tombol `Perpanjang sesi` jadi nonaktif. Selesai kalau: angka tidak pernah minus.
+  - Selesai kalau semuanya jalan, dan badge serta tombolnya tidak punya `useState` atau `useEffect` sendiri.
 
 <details>
 <summary>Hints (buka kalau mentok)</summary>
 
 - **E1:** polanya Contoh A. Warna latar: tulis nama class lengkap dengan ternary seperti 4A. Class yang disambung seperti `` `bg-${color}-500` `` tidak akan terbaca Tailwind.
-- **E2:** polanya Contoh B. Datanya `true`/`false`, bukan nomor urut. Setengah detik = `500`.
-- **E3:** lihat `toggleTheme` di lesson 11, context bisa membagikan fungsi buatanmu sendiri, bukan hanya `set...`.
-- **E4:** `if` di awal efek boleh punya dua syarat. Semua state yang dibaca efek masuk ke daftar dependency.
-- **E5:** `useEffect` dari Stopwatch (3B) dipindah ke dalam provider.
+- **E2:** polanya Contoh B, dengan `% panjang array` agar balik ke awal. Untuk jeda, simpan satu state `true`/`false` yang diubah oleh `onMouseEnter` dan `onMouseLeave` di elemen banner. Efek yang membaca state itu wajib memasukkannya ke daftar dependency. 3 detik = `3000`.
+- **E3:** lihat `toggleTheme` di lesson 11, context bisa membagikan fungsi buatanmu sendiri (mis. `addItem`), bukan hanya `set...`. Komponen tombol cukup mengambil fungsi yang ia butuhkan.
+- **E4:** tidak perlu state terpisah untuk "sedang jalan", karena `sisa > 0` sudah berarti itu. Simpan perbandingannya di satu variabel, pakai variabel itu sebagai syarat di awal efek dan sebagai dependency. Di dalam timer pakai bentuk `(lama) => baru`.
+- **E5:** efek dari E4 dipindah ke dalam Provider. Provider membagikan sisa detik dan fungsi `extend` buatanmu, komponen lain hanya membaca dan memanggil.
 
 </details>
 
@@ -268,16 +291,106 @@ export default function WordRotator() {
 
 ## Ronde 5 — Custom Hook & Reducer Pertama (`/hooks-drill/round-5`)
 
+### Cara kerja `useReducer` (untuk 5B, baca dulu)
+
+**Masalahnya:** satu data bisa berubah dengan beberapa cara, dan tiap cara punya aturan sendiri (batas minimal, batas maksimal). Kalau aturan itu tersebar di tiap tombol, gampang saling bertentangan. **`useState` menyimpan, `useReducer` menaruh semua aturan perubahan di satu fungsi.**
+
+| Kejadian                  | Yang terjadi                                                                       |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| Tombol diklik             | Tombol memanggil `dispatch({ type: "..." })`. Ia hanya menyebut _apa yang terjadi_ |
+| React memanggil reducer   | `reducer(stateSekarang, action)`, dengan `action` yang tadi dikirim                |
+| Reducer mengembalikan nilai | Nilai itu jadi state baru, lalu komponen tampil ulang                            |
+
+Aturan reducer: fungsi biasa di luar komponen, tidak mengubah state lama, dan **selalu `return` nilai baru** untuk setiap `type`.
+
+**Dipakai di dunia nyata:** pemilih jumlah beli, keranjang belanja, formulir bertahap, pemutar musik (play, pause, next).
+
+### Yang akan kamu pakai
+
+- `useReducer(reducer, nilaiAwal)`: mengembalikan `[state, dispatch]`.
+- `reducer(state, action)`: fungsi yang memutuskan state baru.
+- `dispatch({ type })`: mengirim "apa yang terjadi" ke reducer.
+- `switch (action.type)`: memilih aturan sesuai `type`.
+
+### Contoh jadi
+
+<details>
+<summary>Contoh — useReducer: volume pemutar musik</summary>
+
+```tsx
+"use client";
+
+import { useReducer } from "react";
+
+type VolumeAction = { type: "up" | "down" | "mute" };
+
+function volumeReducer(state: number, action: VolumeAction): number {
+  switch (action.type) {
+    case "up":
+      // Math.min: hasilnya tidak pernah lewat 10
+      return Math.min(state + 1, 10);
+    case "down":
+      // Math.max: hasilnya tidak pernah di bawah 0
+      return Math.max(state - 1, 0);
+    case "mute":
+      return 0;
+  }
+}
+
+export default function VolumeControl() {
+  const [volume, dispatch] = useReducer(volumeReducer, 5);
+
+  return (
+    <div className="flex gap-4">
+      <button type="button" onClick={() => dispatch({ type: "down" })}>
+        -
+      </button>
+      <p>Volume: {volume}</p>
+      <button type="button" onClick={() => dispatch({ type: "up" })}>
+        +
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "mute" })}>
+        Mute
+      </button>
+    </div>
+  );
+}
+```
+
+</details>
+
+### Beda contoh dengan 5B
+
+| Contoh (volume)                 | 5B (jumlah beli)                      |
+| ------------------------------- | ------------------------------------- |
+| `volumeReducer`                 | `quantityReducer`                     |
+| `"up"` / `"down"` / `"mute"`    | `"increase"` / `"decrease"` / `"reset"` |
+| Awal `5`, batas `0` sampai `10` | Awal `1`, batas `1` sampai `5`        |
+| `mute` mengembalikan `0`        | `reset` mengembalikan `1`             |
+| Tombol `-`, `+`, `Mute`         | Tombol `+`, `-`, `Reset`              |
+
+### Soal
+
 - [ ] **5A. 🟢 Bikin Hook Sendiri (`useToggle`):**
   - Buat file `use-toggle.ts` berisi `export function useToggle(initial = false)` yang mengembalikan `[value, toggle]`.
   - Pakai `useToggle` itu untuk **2 fitur berbeda** sekaligus di halaman:
     1. Tombol `"Show / Hide Rahasia"` (tampilkan/sembunyikan `<p>`),
     2. Tombol `"Mode Gelap Kotak"` (ubah warna kotak).
-- [ ] **5B. 🔴 Counter Poin (`useReducer` dasar, 1 komponen):**
-  - State: `number` mulai `0`.
-  - Buat fungsi `pointsReducer(state: number, action: { type: "plus10" | "minus5" | "reset" }): number`.
-  - Pakai `const [points, dispatch] = useReducer(pointsReducer, 0)`.
-  - Tambah 3 tombol: `+10`, `-5`, `Reset` yang memanggil `dispatch({ type: "..." })`.
+- [ ] **5B. 🔴 Pilih Jumlah Beli (`useReducer` dasar, 1 komponen):**
+  - Dipakai di dunia nyata: pemilih jumlah (`- 1 +`) di halaman produk toko online, dengan batas stok.
+  - State: `number` mulai `1`.
+  - Buat fungsi `quantityReducer(state: number, action: { type: "increase" | "decrease" | "reset" }): number`. Semua aturan ditaruh di dalam reducer: `increase` tidak melewati `5` (stok), `decrease` tidak turun di bawah `1`, `reset` kembali ke `1`.
+  - Pakai `const [quantity, dispatch] = useReducer(quantityReducer, 1)`.
+  - Tambah 3 tombol: `+`, `-`, `Reset` yang hanya memanggil `dispatch({ type: "..." })`.
+  - Selesai kalau: angka tidak pernah di bawah 1 atau di atas 5, dan tidak ada `if` pembatas di tombolnya (aturan batas hanya ada di reducer).
+
+<details>
+<summary>Hints (buka kalau mentok)</summary>
+
+- **5B:** mulai dari kerangka `switch` dengan 3 `case` yang cuma mengembalikan angka biasa (tanpa batas) sampai tombolnya jalan. Baru tambahkan batas 5 dan 1 satu per satu.
+- **5B:** reducer hanya `return` nilai baru. Ia tidak memanggil `setState` atau `dispatch`.
+
+</details>
 
 ---
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ColorReader from "./ColorReader";
 import { ColorProvider } from "./ColorContext";
+import ColorButton from "./ColorButton";
 
 export default function ExtraPage() {
   return (
@@ -15,9 +16,10 @@ export default function ExtraPage() {
         3A: Daftar Keinginan (<code>useState</code> array) · 3B: Stopwatch (
         <code>useEffect</code> + cleanup)
       </p>
-      <h3 className="text-3xl font-bold">Simple Wishlist</h3>
+      <h3 className="text-3xl font-bold">Simple Color</h3>
       <ColorProvider>
         <ColorReader />
+        <ColorButton />
       </ColorProvider>
     </main>
   );

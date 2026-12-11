@@ -7,12 +7,12 @@ type NameValue = {
   setName: (name: string) => void;
 };
 export const NameContext = createContext<NameValue>({
-  name: "",
+  name: "gray",
   setName: () => {},
 });
 
 export function NameProvider({ children }: { children: ReactNode }) {
-  const [name, setName] = useState("");
+  const [name, setName] = useState("gray");
 
   return <NameContext value={{ name, setName }}>{children}</NameContext>;
 }

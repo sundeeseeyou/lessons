@@ -10,7 +10,7 @@ export default function RoundFivePage() {
         Ronde 5 — Custom Hook &amp; Reducer Pertama
       </h1>
       <p className="text-sm opacity-75">
-        5A: <code>useToggle</code> custom hook · 5B: Counter Poin (
+        5A: <code>useToggle</code> custom hook · 5B: Pilih Jumlah Beli (
         <code>useReducer</code> dasar)
       </p>
     </main>
