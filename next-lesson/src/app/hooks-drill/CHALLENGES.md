@@ -253,7 +253,7 @@ export default function WordRotator() {
 
 ### Soal
 
-- [ ] **E1. 🟢 Warna Pilihan (`useContext` + state):**
+- [x] **E1. 🟢 Warna Pilihan (`useContext` + state):**
   - **a. Baca default.** Buat context untuk warna dengan nilai default `gray`, dan satu komponen kotak yang membacanya lalu menampilkan warnanya sebagai tulisan. Taruh kotak itu di halaman **tanpa Provider**. Selesai kalau: kotak menampilkan tulisan `gray`.
   - **b. Provider + state + tombol.** Buat Provider yang menyimpan warna di `useState` (awalnya `gray`) dan membagikan warna beserta fungsi pengubahnya. Buat komponen lain berisi tombol Merah, Biru, Hijau yang memanggil fungsi pengubah itu. Bungkus kotak dan tombolnya dengan Provider di halaman. Selesai kalau: klik tombol mengubah tulisan **dan** warna latar kotak.
 - [ ] **E2. 🟢 Banner Promo Otomatis (`setInterval` + jeda):**
@@ -291,6 +291,86 @@ export default function WordRotator() {
 
 ## Ronde 5 — Custom Hook & Reducer Pertama (`/hooks-drill/round-5`)
 
+### Cara kerja `useReducer` (untuk 5B, baca dulu)
+
+**Masalahnya:** satu data bisa berubah dengan beberapa cara, dan tiap cara punya aturan sendiri (batas minimal, batas maksimal). Kalau aturan itu tersebar di tiap tombol, gampang saling bertentangan. **`useState` menyimpan, `useReducer` menaruh semua aturan perubahan di satu fungsi.**
+
+| Kejadian                  | Yang terjadi                                                                       |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| Tombol diklik             | Tombol memanggil `dispatch({ type: "..." })`. Ia hanya menyebut _apa yang terjadi_ |
+| React memanggil reducer   | `reducer(stateSekarang, action)`, dengan `action` yang tadi dikirim                |
+| Reducer mengembalikan nilai | Nilai itu jadi state baru, lalu komponen tampil ulang                            |
+
+Aturan reducer: fungsi biasa di luar komponen, tidak mengubah state lama, dan **selalu `return` nilai baru** untuk setiap `type`.
+
+**Dipakai di dunia nyata:** pemilih jumlah beli, keranjang belanja, formulir bertahap, pemutar musik (play, pause, next).
+
+### Yang akan kamu pakai
+
+- `useReducer(reducer, nilaiAwal)`: mengembalikan `[state, dispatch]`.
+- `reducer(state, action)`: fungsi yang memutuskan state baru.
+- `dispatch({ type })`: mengirim "apa yang terjadi" ke reducer.
+- `switch (action.type)`: memilih aturan sesuai `type`.
+
+### Contoh jadi
+
+<details>
+<summary>Contoh — useReducer: volume pemutar musik</summary>
+
+```tsx
+"use client";
+
+import { useReducer } from "react";
+
+type VolumeAction = { type: "up" | "down" | "mute" };
+
+function volumeReducer(state: number, action: VolumeAction): number {
+  switch (action.type) {
+    case "up":
+      // Math.min: hasilnya tidak pernah lewat 10
+      return Math.min(state + 1, 10);
+    case "down":
+      // Math.max: hasilnya tidak pernah di bawah 0
+      return Math.max(state - 1, 0);
+    case "mute":
+      return 0;
+  }
+}
+
+export default function VolumeControl() {
+  const [volume, dispatch] = useReducer(volumeReducer, 5);
+
+  return (
+    <div className="flex gap-4">
+      <button type="button" onClick={() => dispatch({ type: "down" })}>
+        -
+      </button>
+      <p>Volume: {volume}</p>
+      <button type="button" onClick={() => dispatch({ type: "up" })}>
+        +
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "mute" })}>
+        Mute
+      </button>
+    </div>
+  );
+}
+```
+
+</details>
+
+### Beda contoh dengan 5B
+
+| Contoh (volume)                 | 5B (jumlah beli)                      |
+| ------------------------------- | ------------------------------------- |
+| `volumeReducer`                 | `quantityReducer`                     |
+| `"up"` / `"down"` / `"mute"`    | `"increase"` / `"decrease"` / `"reset"` |
+| Awal `5`, batas `0` sampai `10` | Awal `1`, batas `1` sampai `5`        |
+| `mute` mengembalikan `0`        | `reset` mengembalikan `1`             |
+| Tombol `-`, `+`, `Mute`         | Tombol `+`, `-`, `Reset`              |
+
+### Soal
+
 - [ ] **5A. 🟢 Bikin Hook Sendiri (`useToggle`):**
   - Buat file `use-toggle.ts` berisi `export function useToggle(initial = false)` yang mengembalikan `[value, toggle]`.
   - Pakai `useToggle` itu untuk **2 fitur berbeda** sekaligus di halaman:
@@ -303,6 +383,14 @@ export default function WordRotator() {
   - Pakai `const [quantity, dispatch] = useReducer(quantityReducer, 1)`.
   - Tambah 3 tombol: `+`, `-`, `Reset` yang hanya memanggil `dispatch({ type: "..." })`.
   - Selesai kalau: angka tidak pernah di bawah 1 atau di atas 5, dan tidak ada `if` pembatas di tombolnya (aturan batas hanya ada di reducer).
+
+<details>
+<summary>Hints (buka kalau mentok)</summary>
+
+- **5B:** mulai dari kerangka `switch` dengan 3 `case` yang cuma mengembalikan angka biasa (tanpa batas) sampai tombolnya jalan. Baru tambahkan batas 5 dan 1 satu per satu.
+- **5B:** reducer hanya `return` nilai baru. Ia tidak memanggil `setState` atau `dispatch`.
+
+</details>
 
 ---
 

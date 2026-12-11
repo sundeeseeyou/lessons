@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ColorReader from "./ColorReader";
 import { ColorProvider } from "./ColorContext";
+import ColorButton from "./ColorButton";
 
 export default function ExtraPage() {
   return (
@@ -18,6 +19,7 @@ export default function ExtraPage() {
       <h3 className="text-3xl font-bold">Simple Color</h3>
       <ColorProvider>
         <ColorReader />
+        <ColorButton />
       </ColorProvider>
     </main>
   );

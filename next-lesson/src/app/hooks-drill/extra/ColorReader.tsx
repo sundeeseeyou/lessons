@@ -10,7 +10,7 @@ export default function ColorReader() {
     <>
       {color && (
         <div
-          className={`flex justify-center items-center w-full p-8 bg-gray-500`}
+          className={`flex justify-center items-center font-bold uppercase w-full p-8 text-white text-3xl ${color === "red" ? "bg-red-500" : color === "blue" ? "bg-blue-500" : color === "green" ? "bg-green-500" : "bg-gray-500"}`}
         >
           {color}
         </div>
