@@ -2,6 +2,7 @@ import Link from "next/link";
 import ColorReader from "./ColorReader";
 import { ColorProvider } from "./ColorContext";
 import ColorButton from "./ColorButton";
+import PromoBanner from "./PromoBanner";
 
 export default function ExtraPage() {
   return (
@@ -21,6 +22,8 @@ export default function ExtraPage() {
         <ColorReader />
         <ColorButton />
       </ColorProvider>
+      <h3 className="text-3xl font-bold">Banner Promo</h3>
+      <PromoBanner />
     </main>
   );
 }
