@@ -256,7 +256,7 @@ export default function WordRotator() {
 - [x] **E1. 🟢 Warna Pilihan (`useContext` + state):**
   - **a. Baca default.** Buat context untuk warna dengan nilai default `gray`, dan satu komponen kotak yang membacanya lalu menampilkan warnanya sebagai tulisan. Taruh kotak itu di halaman **tanpa Provider**. Selesai kalau: kotak menampilkan tulisan `gray`.
   - **b. Provider + state + tombol.** Buat Provider yang menyimpan warna di `useState` (awalnya `gray`) dan membagikan warna beserta fungsi pengubahnya. Buat komponen lain berisi tombol Merah, Biru, Hijau yang memanggil fungsi pengubah itu. Bungkus kotak dan tombolnya dengan Provider di halaman. Selesai kalau: klik tombol mengubah tulisan **dan** warna latar kotak.
-- [ ] **E2. 🟢 Banner Promo Otomatis (`setInterval` + jeda):**
+- [x] **E2. 🟢 Banner Promo Otomatis (`setInterval` + jeda):**
   - **a. Banner manual.** Simpan 3 teks promo di sebuah array. Tampilkan satu banner dan tombol `Berikutnya`. Setelah banner terakhir, kembali ke yang pertama. Selesai kalau: klik terus-menerus berputar tanpa error.
   - **b. Otomatis.** Pertahankan tombolnya, tambah timer yang berganti banner tiap 3 detik. Selesai kalau: banner berganti sendiri, dan tombol `Berikutnya` masih jalan.
   - **c. Jeda saat kursor di atas banner.** Selesai kalau: kursor masuk membuat banner diam, kursor keluar melanjutkannya.
